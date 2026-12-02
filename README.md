@@ -1,106 +1,109 @@
 # Heart Disease Data Mining
 
+An academic data mining and machine learning project built with **Weka** to analyze patient records, preprocess clinical attributes, classify heart disease cases, cluster similar patient profiles, and extract association rules.
+
+---
+
 ## Project Overview
 
-This project focuses on analyzing heart disease data using data mining techniques and machine learning algorithms.
+This project explores a **Heart Disease Dataset** using data mining workflows in **Weka**. It covers end-to-end data preparation, supervised classification, unsupervised clustering, and association rule discovery to uncover patterns and relationships across patient attributes.
 
-The project was developed as an academic project using **Weka** to explore medical data, identify patterns, classify heart disease cases, and discover relationships between medical attributes.
+---
 
 ## Dataset
 
-The project uses a Heart Disease Dataset containing medical attributes related to patients.
+The dataset (`Dataset/heart_disease.csv`) contains **14 columns** describing patient clinical attributes and heart disease status:
 
-The dataset includes 14 columns:
+- **13 Input Attributes:** Patient demographic and clinical measurements.
+- **1 Target Attribute (`condition`):** Heart disease status.
 
-- 13 input attributes describing patient information.
-- 1 target attribute (`condition`) representing the heart disease status.
-
-### Attributes
+### Attributes Reference
 
 | Attribute | Description |
-|---|---|
-| age | Age |
-| sex | Gender |
-| cp | Chest pain type |
-| trestbps | Resting blood pressure |
-| chol | Serum cholesterol |
-| fbs | Fasting blood sugar |
-| restecg | Resting electrocardiographic results |
-| thalach | Maximum heart rate achieved |
-| exang | Exercise-induced angina |
-| oldpeak | ST depression |
-| slope | Slope of the peak exercise ST segment |
-| ca | Number of major vessels |
-| thal | Thalassemia |
-| condition | Heart disease status |
+| :--- | :--- |
+| `age` | Age |
+| `sex` | Gender |
+| `cp` | Chest pain type |
+| `trestbps` | Resting blood pressure |
+| `chol` | Serum cholesterol |
+| `fbs` | Fasting blood sugar |
+| `restecg` | Resting electrocardiographic results |
+| `thalach` | Maximum heart rate achieved |
+| `exang` | Exercise-induced angina |
+| `oldpeak` | ST depression |
+| `slope` | Slope of the peak exercise ST segment |
+| `ca` | Number of major vessels |
+| `thal` | Thalassemia |
+| `condition` | Heart disease status (target attribute) |
 
-**Dataset file:** `Dataset/heart_disease.csv`
-
-## Tools Used
-
-- Weka
-- Machine Learning
-- Data Mining
-- CSV Dataset
+---
 
 ## Data Preprocessing
 
-The following Weka filters were used for data preprocessing:
+The following **Weka** filters were applied to clean, transform, and prepare the dataset for modeling:
 
-- **ReplaceMissingValues:** Replacing missing values.
-- **NumericToNominal:** Converting numeric attributes into nominal attributes.
-- **Discretize:** Converting continuous values into discrete intervals.
-- **RemoveUseless:** Removing irrelevant attributes.
+- **ReplaceMissingValues:** Handles and imputes missing values.
+- **NumericToNominal:** Converts numeric attributes into nominal representations where required.
+- **Discretize:** Transforms continuous numeric values into discrete intervals.
+- **RemoveUseless:** Filters out non-informative or constant attributes.
 
-## Classification
+---
 
-Four classification algorithms were applied to predict heart disease status:
+## Experiments & Results
+
+### 1. Classification
+Four classification algorithms were evaluated to predict `condition`:
 
 | Algorithm | Accuracy |
-|---|---:|
-| Naive Bayes | 84% |
+| :--- | ---: |
+| **Naive Bayes** | **84%** |
 | Logistic Regression | 83% |
 | J48 Decision Tree | 82% |
 | Random Forest | 81% |
 
-Naive Bayes achieved the highest reported accuracy of 84% among the tested algorithms.
+**Naive Bayes** achieved the highest accuracy (**84%**) among the evaluated classifiers.
 
-## Clustering
+### 2. Clustering (`SimpleKMeans`)
+Unsupervised clustering with **SimpleKMeans** grouped records with similar characteristics without class labels:
 
-The SimpleKMeans algorithm was used to group similar records without predefined class labels.
+| Cluster | Records | Share |
+| :--- | ---: | ---: |
+| **Cluster 0** | 190 | 64% |
+| **Cluster 1** | 107 | 36% |
 
-The reported results were:
+### 3. Association Rules (`Apriori`)
+The **Apriori** algorithm was configured with:
 
-| Cluster | Records | Percentage |
-|---|---:|---:|
-| Cluster 0 | 190 | 64% |
-| Cluster 1 | 107 | 36% |
+- **Minimum Support:** `0.10`
+- **Minimum Confidence:** `0.90`
 
-These clusters represent groups of records with similar characteristics.
+This analysis examined associations involving attributes such as `thal`, `exang`, `slope`, `ca`, and the target attribute (`condition`).
 
-## Association Rules
+---
 
-The Apriori algorithm was used to discover relationships between medical attributes.
+## Tools & Technologies
 
-The experiment used the following settings:
+| Category | Tools / Concepts |
+| :--- | :--- |
+| **Workbench** | Weka |
+| **Techniques** | Data Preprocessing, Classification, Clustering, Association Rule Mining |
+| **Algorithms** | Naive Bayes, Logistic Regression, J48, Random Forest, SimpleKMeans, Apriori |
+| **Data Format** | CSV (`Dataset/heart_disease.csv`) |
 
-- Minimum Support: 0.10
-- Minimum Confidence: 0.90
-
-The analysis explored relationships between attributes such as `thal`, `exang`, `slope`, and `ca`, and the target attribute.
-
-## Conclusion
-
-This project demonstrates the use of data mining techniques in analyzing heart disease data.
-
-It covers data preprocessing, classification, clustering, and association rule mining using Weka.
-
-Among the tested classification algorithms, Naive Bayes achieved the highest reported accuracy of 84%.
+---
 
 ## Project Report
 
-The detailed academic report is available in the `Report` directory.
+The full academic report and analysis details are available in the `Report/` directory.
+
+---
+
+## Conclusion
+
+The project demonstrates a practical data mining workflow in **Weka** across preprocessing, classification, clustering, and association rules on clinical heart disease data, with **Naive Bayes** reaching the top classification accuracy at **84%**.
+
+---
 
 ## Disclaimer
 
-This project is for educational and academic purposes only. It is not intended for medical diagnosis or clinical decision-making.
+This project is intended strictly for educational and academic purposes and must not be used for medical diagnosis or clinical decision-making.
